@@ -1,0 +1,5 @@
+1. Lista Käyttäjien pisien pelien tunti määrä muiden verrattuna. Minun yhteisölle käytettäväksi, Luokittele pelaajat helposti kunkin pelaajan peliajan perusteella.
+2. Ohjelmisto käyttää html, css, php ja sql
+3. Annetun pelin nimen sen aika ja käyttäjä, xamppiin
+4. Hakutuloksissa löytyneiden pelien pitäisi olla mahdollista näyttää yhdessä käyttäjien nimien ja kunkin peliajan kanssa, Sen on kyettävä käsittelemään useita erilaisia pelinimiä ja luetteloimaan kukin peli, käyttäjä ja peliajat siististi muotoillulla ja helppolukuisella tavalla, Käyttäjien pitäisi pystyä lähettämään useita eri pelejä kerralla 
+5. Minun yhteisölle käytettäväksi, Striimaaja haluaisi tietää jokaisen yhteisönsä jäsenen peliajan kussakin tietyssä pelissä striimin aikana. Haluaisin vertailla muiden kirjoitettujen pelaajien peliaikoihin.
