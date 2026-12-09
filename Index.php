@@ -44,7 +44,7 @@ $tulos = mysqli_query($yhteys, $sql);
                 </td>
 
             </tr>
-
             <?php } ?>  
     </table>
+<p><a href="SQL/Lisää_Listaan.php">Lisää-listaan</a></p>
 </body>
