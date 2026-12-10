@@ -1,36 +1,118 @@
-<h1> Harjoitusprojekti</h1>
-<br>
+
 <?php
 
 require_once('sql/db.php');
 
-// Haetaan kaikki asiakkaat sukunimen mukaan järjestettynä
-$sql = "SELECT * FROM lista";
+// Search input
+$nimi = $_GET['nimi'] ?? '';
 
-$tulos = mysqli_query($yhteys, $sql);
+// Sorting column
+$sort = $_GET['sort'] ?? 'hours';
+
+// Sorting direction
+$direction = $_GET['direction'] ?? 'DESC';
+
+// Allowed sorting columns
+$columns = [
+    'hours' => '`Peli-tunnit`',
+    'game' => '`Peli-nimi`'
+];
+
+// Check sorting column
+if (!isset($columns[$sort])) {
+    $sort = 'hours';
+}
+
+// Check sorting direction
+if ($direction !== 'ASC' && $direction !== 'DESC') {
+    $direction = 'DESC';
+}
+
+// Search and sort in the same SQL query
+$sql = "SELECT * FROM lista
+        WHERE `Käyttäjä` LIKE ?
+        ORDER BY " . $columns[$sort] . " " . $direction;
+
+$stmt = mysqli_prepare($yhteys, $sql);
+
+$search = "%" . $nimi . "%";
+
+mysqli_stmt_bind_param($stmt, "s", $search);
+
+mysqli_stmt_execute($stmt);
+
+$tulos = mysqli_stmt_get_result($stmt);
+
+// Next sorting directions
+$hoursDirection = ($sort === 'hours' && $direction === 'DESC') ? 'ASC' : 'DESC';
+
+$gameDirection = ($sort === 'game' && $direction === 'ASC') ? 'DESC' : 'ASC';
 
 ?>
-<<!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="fi">
 
 <head>
-    <title>shis</title>
+    <title>Harjoitusprojekti</title>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="../src/style.css">
+    <link rel="stylesheet" href="src/Styles.css">
 </head>
+
 <body>
+
+    <h1>Harjoitusprojekti</h1>
+
+    <!-- Sorting buttons -->
+
+    <a href="?sort=hours&direction=<?= $hoursDirection ?>&nimi=<?= urlencode($nimi) ?>">
+        <button class="sort_button">
+            Sort by hours
+            <?= ($sort === 'hours' && $direction === 'DESC') ? '↓' : '↑' ?>
+        </button>
+    </a>
+
+    <a href="?sort=game&direction=<?= $gameDirection ?>&nimi=<?= urlencode($nimi) ?>">
+        <button class="sort_button">
+            Sort by game name
+            <?= ($sort === 'game' && $direction === 'ASC') ? '↑' : '↓' ?>
+        </button>
+    </a>
+
+    <br><br>
+
+    <!-- Search bar -->
+
+    <form method="GET" action="" class="search">
+        <input type="hidden" name="sort" value="<?= htmlspecialchars($sort) ?>">
+        <input type="hidden" name="direction" value="<?= htmlspecialchars($direction) ?>">
+
+        <input class="search_input"
+            type="text"
+            name="nimi"
+            placeholder="Hae nimellä..."
+            value="<?= htmlspecialchars($nimi) ?>"
+        >
+
+        <button type="submit" class="search_button">Hae</button>
+
+        <a href="Index.php">Tyhjennä haku</a>
+    </form>
+
+    <br>
+
+    <!-- Results table -->
+
     <table>
+        <tr>
+            <th>Pelaaja</th>
+            <th>Peli</th>
+            <th>Tunnit</th>
+        </tr>
+
+        <?php while ($rivi = mysqli_fetch_assoc($tulos)) { ?>
 
             <tr>
-                <th>Pelaaja</th>
-                <th>Peli</th>
-                <th>Tunnit</th>
-            </tr>
-
-            <?php while ($rivi = mysqli_fetch_assoc($tulos)) { ?>
-
-            <tr>
-
                 <td>
                     <?= htmlspecialchars($rivi['Käyttäjä']) ?>
                 </td>
@@ -40,11 +122,23 @@ $tulos = mysqli_query($yhteys, $sql);
                 </td>
 
                 <td>
-                 <?= ($rivi['Peli-tunnit']) ?>
+                    <?= htmlspecialchars($rivi['Peli-tunnit']) ?>
                 </td>
-
             </tr>
-            <?php } ?>  
+
+        <?php } ?>
+
     </table>
-<p><a href="SQL/Lisää_Listaan.php">Lisää-listaan</a></p>
+
+    <br>
+
+    <div class="Menu">
+        <a href="src/Lisää_Listaan.php">Lisää-listaan</a>
+    </div>
+
 </body>
+</html>
+
+<?php
+mysqli_stmt_close($stmt);
+?>
