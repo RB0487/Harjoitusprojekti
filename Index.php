@@ -60,7 +60,7 @@ $gameDirection = ($sort === 'game' && $direction === 'ASC') ? 'DESC' : 'ASC';
 </head>
 
 <body>
-
+<div class="Headline">
     <h1>Harjoitusprojekti</h1>
 
     <!-- Sorting buttons -->
@@ -78,11 +78,12 @@ $gameDirection = ($sort === 'game' && $direction === 'ASC') ? 'DESC' : 'ASC';
             <?= ($sort === 'game' && $direction === 'ASC') ? '↑' : '↓' ?>
         </button>
     </a>
-
     <br><br>
+</div>
+    
 
     <!-- Search bar -->
-
+<div class="Search_bar">
     <form method="GET" action="" class="search">
         <input type="hidden" name="sort" value="<?= htmlspecialchars($sort) ?>">
         <input type="hidden" name="direction" value="<?= htmlspecialchars($direction) ?>">
@@ -98,7 +99,7 @@ $gameDirection = ($sort === 'game' && $direction === 'ASC') ? 'DESC' : 'ASC';
 
         <a href="Index.php">Tyhjennä haku</a>
     </form>
-
+</div>
     <br>
 
     <!-- Results table -->

@@ -66,15 +66,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="UTF-8">
     <title>Lisää pelejä</title>
-    <link rel="stylesheet" href="../src/Styles.css">
+    <link rel="stylesheet" href="Styles.css">
 </head>
 
 <body>
+<div class="Headline">
+    <h1>Lisää peli</h1>
 
-<h1>Lisää peli</h1>
-
-<p>Älä käytä oikeaa nimeäsi. Käytä jonkinlaista salanimeä.</p>
-
+    <p>Älä käytä oikeaa nimeäsi. Käytä jonkinlaista salanimeä.</p><br>
+    
+</div>
+<br>
 <?php if ($virhe != '') { ?>
     <p class="viesti virhe">
         <?= htmlspecialchars($virhe) ?>
@@ -87,30 +89,32 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </p>
 <?php } ?>
 
-<form method="post">
+<div class="forum">
+    <form method="post" >
 
-    <p>
-        <label>Käyttäjänimi:</label>
-        <input type="text" name="kayttaja"
+        <p>
+         <label>Käyttäjänimi:</label>
+         <input type="text" name="kayttaja"
                value="<?= htmlspecialchars($kayttaja) ?>">
-    </p>
+        </p>
 
-    <p>
-        <label>Pelin nimi:</label>
-        <input type="text" name="peli_nimi"
+        <p>
+            <label>Pelin nimi:</label>
+            <input type="text" name="peli_nimi"
                value="<?= htmlspecialchars($peli_nimi) ?>">
-    </p>
+        </p>
 
-    <p>
-        <label>Pelitunnit:</label>
-        <input type="number" name="peli_tunnit"
+        <p>
+            <label>Pelitunnit:</label>
+            <input type="number" name="peli_tunnit"
                min="0" step="0.5"
                value="<?= htmlspecialchars($peli_tunnit) ?>">
-    </p>
+        </p>
 
-    <input type="submit" value="Lisää peli">
+        <input type="submit" value="Lisää peli" class="search_button">
 
-</form>
+    </form>
+</div>
 <br>
 <p class="Menu"> 
     <a href="../index.php">Takaisin</a> 
