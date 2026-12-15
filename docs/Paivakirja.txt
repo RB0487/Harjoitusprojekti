@@ -2,3 +2,11 @@
 Tein tänään sunitelman valmiiksi
 Opin en paljon mitään muuten vaan sain harjoitusta miten rakennan suunitelman
 En löytänyt/saanut ongelmia
+9-11.12.2026
+Tein css, PHP, SQL ja muut tarvitavat asiat suuren osaksi valmiiksi...
+Something (idk)
+Ei olut paljon ongelmia mutta oli pienia mukalleita
+15.12.2026
+Tarkistin että kaikki toimisi ja että ei ole suurenlaisia buggeja
+...
+En löytänyt yhtään erikoista buggea mutta haku ohjelmistosta en pystynyt hakea peli-nimen kautta muuten ei olut mitään ongelmia

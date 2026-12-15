@@ -15,7 +15,8 @@ $direction = $_GET['direction'] ?? 'DESC';
 // Allowed sorting columns
 $columns = [
     'hours' => '`Peli-tunnit`',
-    'game' => '`Peli-nimi`'
+    'game' => '`Peli-nimi`',
+    'player' => '`Käyttäjä`'
 ];
 
 // Check sorting column
@@ -44,9 +45,11 @@ mysqli_stmt_execute($stmt);
 $tulos = mysqli_stmt_get_result($stmt);
 
 // Next sorting directions
-$hoursDirection = ($sort === 'hours' && $direction === 'DESC') ? 'ASC' : 'DESC';
+$hoursDirection = ($sort === 'hours' && $direction === 'ASC') ? 'DESC' : 'ASC';
 
-$gameDirection = ($sort === 'game' && $direction === 'ASC') ? 'DESC' : 'ASC';
+$gameDirection = ($sort === 'game' && $direction === 'DESC') ? 'ASC' : 'DESC';
+
+$playerDirection = ($sort === 'player' && $direction === 'ASC') ? 'DESC' : 'ASC';
 
 ?>
 
@@ -67,15 +70,21 @@ $gameDirection = ($sort === 'game' && $direction === 'ASC') ? 'DESC' : 'ASC';
 
     <a href="?sort=hours&direction=<?= $hoursDirection ?>&nimi=<?= urlencode($nimi) ?>">
         <button class="sort_button">
-            Sort by hours
+            Sort by Hours
             <?= ($sort === 'hours' && $direction === 'DESC') ? '↓' : '↑' ?>
         </button>
     </a>
 
     <a href="?sort=game&direction=<?= $gameDirection ?>&nimi=<?= urlencode($nimi) ?>">
         <button class="sort_button">
-            Sort by game name
+            Sort by Games name
             <?= ($sort === 'game' && $direction === 'ASC') ? '↑' : '↓' ?>
+        </button>
+    </a>
+      <a href="?sort=player&direction=<?= $playerDirection ?>&nimi=<?= urlencode($nimi) ?>">
+        <button class="sort_button">
+            Sort by Player
+            <?= ($sort === 'player' && $direction === 'ASC') ? '↑' : '↓' ?>
         </button>
     </a>
     <br><br>

@@ -1,1 +1,5 @@
-W.I.P
+Testasin Pääsivuston Haku, Järjestys ohjelmistot, että ne toimisivat...
+Tulos: Haku Ohjelmistosta oli, että en pysty hakea peli nimen kautta vain ainoastaan Käyttäjän/pelaajan nimen kautta.
+
+Testasin että Lisääminen tietokantaan toimii...
+Tulos: Lisäämisessä ei tullut itselläni mitään ongelmia.
