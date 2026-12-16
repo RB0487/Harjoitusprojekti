@@ -37,10 +37,6 @@ CREATE TABLE `lista` (
 -- Vedos taulusta `lista`
 --
 
-INSERT INTO `lista` (`Käyttäjä`, `Peli-nimi`, `Peli-tunnit`) VALUES
-('Jux', 'Apex', 3000),
-('Jux', 'Minecraft', 421);
-COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
